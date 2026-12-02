@@ -1,59 +1,54 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Age Checker</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work, a door-check tool used in a second
-   IDEA a bouncer's light: one huge go/stop signal
-   PICTURE the age number itself, filling the screen in green or red
-   COLOUR graphite ground, white ink, signal green #12a150, signal red #d7263d
-   TYPE Inter Tight for everything
-   LAYOUT one screen: title top, big scan button centre; result takes the whole screen */
-:root{color-scheme:dark;--bg:#16191c;--panel:#22272b;--ink:#f4f6f7;--mute:#a7b0b6;--go:#12a150;--stop:#d7263d}
+:root{color-scheme:dark;--ink:#f4f6f7;--mute:#c4ccd1;--go:#12a150;--stop:#d7263d}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-.app{height:100%;display:flex;flex-direction:column;padding-block:24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-h1{font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
-.sub{color:var(--mute);margin:0}
-.center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;text-align:center}
-.card{width:min(100%,420px);aspect-ratio:1.586;border-radius:16px;background:var(--panel);position:relative;overflow:hidden;border:1px solid #333a40}
-.card .bars{position:absolute;left:8%;right:8%;top:30%;bottom:30%;background:repeating-linear-gradient(90deg,#d9dee2 0 3px,transparent 3px 5px,#d9dee2 5px 6px,transparent 6px 10px);opacity:.85;border-radius:4px}
-.card .scan{position:absolute;left:4%;right:4%;height:3px;background:var(--go);box-shadow:0 0 18px var(--go);top:30%;animation:sweep 2.2s ease-in-out infinite alternate}
-.card .lbl{position:absolute;left:0;right:0;bottom:10px;color:var(--mute);font-size:14px}
-@keyframes sweep{to{top:70%}}
-@media(prefers-reduced-motion:reduce){.card .scan{animation:none;top:50%}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;width:min(100%,420px);border-radius:14px;background:var(--ink);color:#111;font:700 20px "Inter Tight",system-ui,sans-serif;border:0;cursor:pointer}
-.btn:active{transform:scale(.98)}
-.btn:focus-visible{outline:3px solid var(--go);outline-offset:3px}
-.alt{color:var(--mute);font-size:15px;background:none;border:0;text-decoration:underline;cursor:pointer;font-family:inherit;min-height:44px}
+html,body{height:100%;margin:0}
+body{background:#000;color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.top{position:fixed;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 28px;background:linear-gradient(#000c,#0000);text-align:center}
+.top h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.top p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.guide{position:fixed;left:50%;top:50%;width:min(88vw,520px);aspect-ratio:2.6;transform:translate(-50%,-50%);border-radius:14px;box-shadow:0 0 0 100vmax #0007;border:3px solid #fff}
+.guide::after{content:"";position:absolute;left:4%;right:4%;height:3px;top:15%;background:var(--go);box-shadow:0 0 16px var(--go);animation:sweep 1.8s ease-in-out infinite alternate}
+@keyframes sweep{to{top:82%}}
+@media(prefers-reduced-motion:reduce){.guide::after{animation:none;top:50%}}
+.bottom{position:fixed;left:0;right:0;bottom:0;padding:28px 16px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#000c);text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .msg{min-height:24px;color:var(--mute)}
 .msg.err{color:#ff8a96}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;width:min(100%,420px);border-radius:14px;background:var(--ink);color:#111;font:700 19px "Inter Tight",system-ui,sans-serif;border:0;cursor:pointer}
+.alt{color:var(--mute);font-size:15px;background:none;border:0;text-decoration:underline;cursor:pointer;font-family:inherit;min-height:44px}
 input[type=file]{display:none}
-.result{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;cursor:pointer;color:#fff}
+.result{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center;cursor:pointer;color:#fff;z-index:5}
 .result.go{background:var(--go)}
 .result.stop{background:var(--stop)}
 .age{font-size:clamp(140px,48vw,320px);font-weight:800;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .anos{font-size:28px;font-weight:700;margin-top:-4px}
 .tap{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));font-size:16px;opacity:.85}
 </style>
-
-<div class="app">
-  <header>
-    <h1>Age Checker</h1>
-    <p class="sub">Scan the barcode on the back of a US ID or driver's license.</p>
-  </header>
-  <div class="center">
-    <div class="card" aria-hidden="true"><div class="bars"></div><div class="scan"></div><div class="lbl">PDF417 barcode on the back</div></div>
-    <button class="btn" id="scanBtn" type="button">Take photo of barcode</button>
-    <button class="alt" id="pickBtn" type="button">Choose photo from gallery</button>
-    <div class="msg" id="msg" role="status"></div>
-  </div>
-  <input type="file" id="camInput" accept="image/*" capture="environment">
-  <input type="file" id="galInput" accept="image/*">
+</head>
+<body>
+<video id="video" playsinline muted autoplay></video>
+<div class="guide" id="guide"></div>
+<div class="top">
+  <h1>Age Checker</h1>
+  <p>Point the camera at the barcode on the back of the ID</p>
 </div>
+<div class="bottom">
+  <div class="msg" id="msg" role="status">Starting camera...</div>
+  <button class="btn" id="startBtn" type="button" hidden>Start camera</button>
+  <button class="alt" id="photoBtn" type="button">Use a photo instead</button>
+</div>
+<input type="file" id="camInput" accept="image/*" capture="environment">
 
 <div class="result" id="result" hidden>
   <div class="age" id="age"></div>
@@ -90,18 +85,120 @@ function ageOn(dob, today){
 // ---- AGE LOGIC END ----
 
 const $ = id => document.getElementById(id);
+const video = $('video');
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 
+let stream = null, scanning = false, native = null, zx = null;
+
+// ---- decoders ----
+async function initDecoders(){
+  if('BarcodeDetector' in window){
+    try{
+      const f = await BarcodeDetector.getSupportedFormats();
+      if(f.includes('pdf417')) native = new BarcodeDetector({formats:['pdf417']});
+    }catch(e){}
+  }
+  if(window.ZXing){
+    const Z = window.ZXing, hints = new Map();
+    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.PDF_417]);
+    hints.set(Z.DecodeHintType.TRY_HARDER, true);
+    zx = new Z.MultiFormatReader();
+    zx.setHints(hints);
+  }
+}
+function zxingCanvas(c){
+  if(!zx) return null;
+  const Z = window.ZXing;
+  try{
+    const bmp = new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)));
+    const r = zx.decode(bmp);
+    return r ? r.getText() : null;
+  }catch(e){ return null; }
+  finally{ try{ zx.reset(); }catch(e){} }
+}
+const frameCanvas = document.createElement('canvas');
+function grabCenter(){
+  // central band of the frame, where the guide box sits
+  const vw = video.videoWidth, vh = video.videoHeight;
+  const cw = vw * 0.94, ch = Math.min(vh, cw * 0.6);
+  const sc = Math.min(1, 1400 / cw);
+  frameCanvas.width = Math.round(cw*sc); frameCanvas.height = Math.round(ch*sc);
+  frameCanvas.getContext('2d', {willReadFrequently:true})
+    .drawImage(video, (vw-cw)/2, (vh-ch)/2, cw, ch, 0, 0, frameCanvas.width, frameCanvas.height);
+  return frameCanvas;
+}
+async function decodeFrame(){
+  if(native){
+    try{ const r = await native.detect(video); if(r.length) return r[0].rawValue; }catch(e){}
+    return null;
+  }
+  return zxingCanvas(grabCenter());
+}
+
+// ---- camera ----
+async function startCamera(){
+  $('startBtn').hidden = true;
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    msg('Live camera not available here. Use a photo instead.', true); return;
+  }
+  try{
+    msg('Starting camera...');
+    stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:{ideal:'environment'}, width:{ideal:1920}, height:{ideal:1080}}});
+    video.srcObject = stream;
+    await video.play();
+    const track = stream.getVideoTracks()[0];
+    try{ await track.applyConstraints({advanced:[{focusMode:'continuous'}]}); }catch(e){}
+    msg('Hold the barcode inside the box');
+    if($('result').hidden) startScan();
+  }catch(e){
+    const denied = e && (e.name === 'NotAllowedError' || e.name === 'SecurityError');
+    msg(denied ? 'Camera access was blocked. Allow the camera in your browser settings, then reload.' : 'Could not start the camera.', true);
+    $('startBtn').hidden = false;
+  }
+}
+function stopCamera(){
+  scanning = false;
+  if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+  video.srcObject = null;
+}
+function startScan(){ if(!scanning){ scanning = true; tick(); } }
+async function tick(){
+  if(!scanning) return;
+  if(video.readyState >= 2 && video.videoWidth){
+    const text = await decodeFrame();
+    if(text && scanning && showResult(text)) return;
+  }
+  setTimeout(tick, native ? 120 : 60);
+}
+
+// ---- result ----
+function showResult(text){
+  const dob = parseDob(text);
+  if(!dob){ msg('Barcode read, but no date of birth found. This does not look like a US ID.', true); return false; }
+  scanning = false;
+  const age = ageOn(dob, new Date());
+  $('age').textContent = age;
+  $('result').className = 'result ' + (age >= 21 ? 'go' : 'stop');
+  $('result').hidden = false;
+  try{ navigator.vibrate && navigator.vibrate(age >= 21 ? 80 : [80,60,80]); }catch(e){}
+  return true;
+}
+$('result').addEventListener('click', () => {
+  $('result').hidden = true; $('age').textContent = '';
+  msg('Hold the barcode inside the box');
+  if(stream) startScan(); else startCamera();
+});
+
+// ---- photo fallback ----
 function loadImage(file){
   return new Promise((res, rej) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
+    const url = URL.createObjectURL(file), img = new Image();
     img.onload = () => { res(img); setTimeout(() => URL.revokeObjectURL(url), 1000); };
     img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
     img.src = url;
   });
 }
-function toCanvas(img, maxDim, rot){
+function imgCanvas(img, maxDim, rot){
   const sc = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
   const w = Math.round(img.naturalWidth*sc), h = Math.round(img.naturalHeight*sc);
   const c = document.createElement('canvas');
@@ -111,63 +208,35 @@ function toCanvas(img, maxDim, rot){
   g.drawImage(img, 0, 0, w, h);
   return c;
 }
-async function decodeNative(img){
-  if(!('BarcodeDetector' in window)) return null;
-  try{
-    const f = await BarcodeDetector.getSupportedFormats();
-    if(!f.includes('pdf417')) return null;
-    const r = await new BarcodeDetector({formats:['pdf417']}).detect(img);
-    return r.length ? r[0].rawValue : null;
-  }catch(e){ return null; }
-}
-function decodeZxing(img){
-  if(!window.ZXing) return null;
-  const Z = window.ZXing;
-  const hints = new Map();
-  hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.PDF_417]);
-  hints.set(Z.DecodeHintType.TRY_HARDER, true);
-  const reader = new Z.MultiFormatReader();
-  reader.setHints(hints);
-  for(const size of [1600, 2400, 1100]){
-    for(const rot of [false, true]){
-      try{
-        const c = toCanvas(img, size, rot);
-        const bmp = new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)));
-        const r = reader.decode(bmp);
-        if(r) return r.getText();
-      }catch(e){ /* not found at this size, try next */ }
-    }
+async function decodePhoto(img){
+  if(native){ try{ const r = await native.detect(img); if(r.length) return r[0].rawValue; }catch(e){} }
+  for(const size of [1600, 2400, 1100]) for(const rot of [false, true]){
+    const t = zxingCanvas(imgCanvas(img, size, rot)); if(t) return t;
   }
   return null;
 }
-
-async function handle(file){
-  if(!file) return;
+$('photoBtn').addEventListener('click', () => $('camInput').click());
+$('camInput').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if(!f) return;
+  scanning = false;
   msg('Reading barcode...');
   try{
-    const img = await loadImage(file);
-    await new Promise(r => setTimeout(r, 30));
-    const text = (await decodeNative(img)) || decodeZxing(img);
-    if(!text){ msg('Barcode not found. Photograph only the barcode, in good light and in focus.', true); return; }
-    const dob = parseDob(text);
-    if(!dob){ msg('Barcode read, but no date of birth found. This does not look like a US ID.', true); return; }
-    const age = ageOn(dob, new Date());
-    $('age').textContent = age;
-    $('result').className = 'result ' + (age >= 21 ? 'go' : 'stop');
-    $('result').hidden = false;
-    msg('');
-  }catch(e){
-    msg('Could not open the photo. Please try again.', true);
-  }
-}
+    const text = await decodePhoto(await loadImage(f));
+    if(text && showResult(text)) return;
+    if(!text) msg('Barcode not found. Photograph only the barcode, in good light and in focus.', true);
+  }catch(err){ msg('Could not open the photo. Please try again.', true); }
+  if(stream) startScan();
+});
+$('startBtn').addEventListener('click', startCamera);
 
-$('scanBtn').addEventListener('click', () => $('camInput').click());
-$('pickBtn').addEventListener('click', () => $('galInput').click());
-for(const id of ['camInput','galInput']){
-  $(id).addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; handle(f); });
-}
-$('result').addEventListener('click', () => { $('result').hidden = true; $('age').textContent = ''; });
+// stop the camera when the app goes to the background, restart when it comes back
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) stopCamera(); else startCamera();
+});
+
+initDecoders().then(startCamera);
 }
 </script>
-
-</body></html>
+</body>
+</html>
